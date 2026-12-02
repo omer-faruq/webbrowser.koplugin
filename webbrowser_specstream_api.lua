@@ -130,7 +130,7 @@ function SpecStreamApi.search(query, opts)
     end
 
     local endpoint = settings.base_url or "https://api.specstream.ai/v1/web-search"
-    local max_results = settings.max_results or 20
+    local max_results = settings.max_results or 10
     if max_results < 1 then
         max_results = 1
     elseif max_results > MAX_RESULTS_ALLOWED then

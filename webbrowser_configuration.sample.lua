@@ -163,7 +163,7 @@ return {
             include_domains = nil,
             -- Optional: Never return results from these sites
             exclude_domains = nil,
-            max_results = 20, -- 1 to 100
+            max_results = 10, -- 1 to 100; each block of 10 past the first is billed as an extra search
         },
         -- Offline search against a local kiwix-serve instance (.zim archives).
         -- Nothing is fetched from the internet, so this keeps working with
