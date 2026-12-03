@@ -23,6 +23,7 @@ Experience distraction-free browsing on e-ink devices with a KOReader-native wor
 - **Brave Search API** (`https://api.search.brave.com/res/v1/web/search`): Supplies JSON search results when the Brave API engine is enabled and now supports the in-app **Load more** button to fetch additional pages without losing the current list. **Recommended for sustained use.**
 - **Tavily Search API** (`https://api.tavily.com/search`): Provides LLM-optimized search results with advanced filtering options including search depth control, topic filtering, and country boosting. **Recommended for high-quality, AI-ready search results.**
 - **Exa Search API** (`https://api.exa.ai/search`): Delivers embeddings-based neural search with multiple search types (neural, fast, auto, deep variants, instant) and category filtering (company, research paper, news, people, etc.). Supports up to 100 results per query with flexible search algorithms.
+- **SpecStream Search API** (`https://api.specstream.ai/v1/web-search`): Returns ranked live web results with title, URL, site and snippet. Supports up to 100 results per query, a `fast` speed tier, and site include/exclude filters.
 - **Kiwix (offline)** (`http://localhost:8888` by default): Searches `.zim` archives served by a local [kiwix-serve](https://kiwix-tools.readthedocs.io/en/latest/kiwix-serve.html) instance. No internet involved — see [Offline search with Kiwix](#offline-search-with-kiwix).
 - **Google Custom Search API** (`https://customsearch.googleapis.com/customsearch/v1`): ⚠️ **DEPRECATED** - Google has discontinued the "entire web" search feature. Existing users can continue until January 2027, but new users cannot create search engines that cover the entire web. See [deprecation notice](https://support.google.com/programmable-search/answer/12397162). **Please migrate to Brave API or DuckDuckGo.**
 
@@ -177,6 +178,13 @@ Use the engine selector: Tools → Web Browser → Settings → Select Search En
   - **Result Category**: Optionally filter by category: `company`, `research paper`, `news`, `personal site`, `financial report`, or `people` (LinkedIn profiles)
   - **User Location**: Set your 2-letter country code (e.g., `US`, `TR`, `GB`, `CN`) to personalize results
 - **Category limitations**: The `company` and `people` categories have limited filter support and don't support date/domain filters. See [Exa documentation](https://docs.exa.ai/) for details.
+
+## SpecStream API Setup
+- **Obtain an API key**: Sign up at [SpecStream](https://specstream.ai/workspace) and create an API key. New accounts start with free credit, no card needed.
+- **Configure the plugin**: Add your key to `webbrowser_configuration.lua` under `engines.specstream_api.api_key`, then pick "SpecStream API" in the engine selector.
+- **Speed**: `speed = "fast"` (default) gives the lowest latency and cost; `speed = "default"` searches more engines per query.
+- **Site filters**: Set `include_domains` or `exclude_domains` to a list of sites (e.g. `{ "wikipedia.org" }`) to narrow or clean up results.
+- **Pricing**: See the [SpecStream search API page](https://specstream.ai/search-api) for current rates.
 
 ## Google Custom Search Setup
 ⚠️ **DEPRECATED - NOT RECOMMENDED FOR NEW USERS**

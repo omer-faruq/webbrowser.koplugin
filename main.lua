@@ -59,6 +59,7 @@ local SearchEngines = {
     google_api = require("webbrowser_google_api"),
     tavily_api = require("webbrowser_tavily_api"),
     exa_api = require("webbrowser_exa_api"),
+    specstream_api = require("webbrowser_specstream_api"),
     kiwix = require("webbrowser_kiwix"),
 }
 
@@ -2187,7 +2188,7 @@ function WebBrowser:showEngineSelector()
         local type_a = self:extractEngineTypeFromProfileKey(a.key) or ""
         local type_b = self:extractEngineTypeFromProfileKey(b.key) or ""
         if type_a ~= type_b then
-            local order = {duckduckgo = 1, brave_api = 2, tavily_api = 3, exa_api = 4, google_api = 5, kiwix = 6}
+            local order = {duckduckgo = 1, brave_api = 2, tavily_api = 3, exa_api = 4, specstream_api = 5, google_api = 6, kiwix = 7}
             return (order[type_a] or 99) < (order[type_b] or 99)
         end
         return a.key < b.key

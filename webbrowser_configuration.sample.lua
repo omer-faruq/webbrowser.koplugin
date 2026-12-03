@@ -1,6 +1,6 @@
 return {
     -- Selected engine profile key (can be engine type like "brave_api" or custom profile like "brave_personal")
-    engine = "brave_api", -- options: "duckduckgo", "brave_api", "tavily_api", "exa_api", "kiwix" (offline), "google_api" (deprecated)
+    engine = "brave_api", -- options: "duckduckgo", "brave_api", "tavily_api", "exa_api", "specstream_api", "kiwix" (offline), "google_api" (deprecated)
     -- RECOMMENDED: Use "brave_api" or "tavily_api" for best reliability and sustained use.
     -- Google API is deprecated for new users (existing users can use until January 2027).
     -- 
@@ -149,6 +149,21 @@ return {
             -- Optional: Include full page text in results (increases response size)
             include_text = false,
             max_results = 20,
+        },
+        specstream_api = {
+            name = "specstream_api",
+            display_name = "SpecStream API",
+            base_url = "https://api.specstream.ai/v1/web-search",
+            api_key = "your-api-key", -- Get your API key from https://specstream.ai/workspace
+            -- Search speed:
+            --   "fast": Lower latency and lower cost per search (default)
+            --   "default": Fuller search across more engines
+            speed = "fast",
+            -- Optional: Only return results from these sites, e.g. { "wikipedia.org", ".edu" }
+            include_domains = nil,
+            -- Optional: Never return results from these sites
+            exclude_domains = nil,
+            max_results = 10, -- 1 to 100; each block of 10 past the first is billed as an extra search
         },
         -- Offline search against a local kiwix-serve instance (.zim archives).
         -- Nothing is fetched from the internet, so this keeps working with
