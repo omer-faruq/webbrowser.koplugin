@@ -1,6 +1,6 @@
 return {
     -- Selected engine profile key (can be engine type like "brave_api" or custom profile like "brave_personal")
-    engine = "brave_api", -- options: "duckduckgo", "brave_api", "tavily_api", "exa_api", "specstream_api", "kiwix" (offline), "google_api" (deprecated)
+    engine = "brave_api", -- options: "duckduckgo", "brave_api", "tavily_api", "exa_api", "specstream_api", "keenable_api", "kiwix" (offline), "google_api" (deprecated)
     -- RECOMMENDED: Use "brave_api" or "tavily_api" for best reliability and sustained use.
     -- Google API is deprecated for new users (existing users can use until January 2027).
     -- 
@@ -164,6 +164,24 @@ return {
             -- Optional: Never return results from these sites
             exclude_domains = nil,
             max_results = 10, -- 1 to 100; each block of 10 past the first is billed as an extra search
+        },
+        keenable_api = {
+            name = "keenable_api",
+            display_name = "Keenable API",
+            base_url = "https://api.keenable.ai/v1/search",
+            api_key = "your-api-key", -- Get your API key from https://docs.keenable.ai
+            -- Search mode:
+            --   "pro": Deeper retrieval and ranking (default)
+            --   "realtime": Fastest response for low-latency lookups
+            mode = "pro",
+            -- Optional: Restrict results to one site, e.g. "wikipedia.org"
+            site = nil,
+            -- Optional: Never return results from these hosts, e.g. { "pinterest.com" }
+            exclude_domains = nil,
+            -- Optional: ISO 8601 date/timestamp or relative delta (e.g. "7d")
+            published_after = nil,
+            published_before = nil,
+            max_results = 10,
         },
         -- Offline search against a local kiwix-serve instance (.zim archives).
         -- Nothing is fetched from the internet, so this keeps working with
