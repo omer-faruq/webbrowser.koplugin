@@ -12,7 +12,9 @@ local DEFAULT_ENDPOINT = "https://api.keenable.ai/v1/search"
 local DEFAULT_TIMEOUT = 15
 local DEFAULT_MAXTIME = 30
 local DEFAULT_MAX_RESULTS = 10
-local MAX_RESULTS_ALLOWED = 100
+local MAX_RESULTS_ALLOWED = 50 -- the API rejects larger values with HTTP 400
+-- Uncapped snippets can run to thousands of characters, too long for the result dialog
+local SNIPPET_MAX_LENGTH = 500
 
 local function fetch_post(url, headers, body, timeout, maxtime)
     local response_chunks = {}
@@ -134,6 +136,7 @@ function KeenableApi.search(query, opts)
     local request_payload = {
         query = query,
         max_results = max_results,
+        snippet_max_length = SNIPPET_MAX_LENGTH,
     }
 
     if type(settings.mode) == "string" and settings.mode ~= "" then

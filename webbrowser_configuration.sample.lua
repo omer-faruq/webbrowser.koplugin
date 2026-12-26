@@ -181,7 +181,7 @@ return {
             -- Optional: ISO 8601 date/timestamp or relative delta (e.g. "7d")
             published_after = nil,
             published_before = nil,
-            max_results = 10,
+            max_results = 10, -- 1 to 50
         },
         -- Offline search against a local kiwix-serve instance (.zim archives).
         -- Nothing is fetched from the internet, so this keeps working with
