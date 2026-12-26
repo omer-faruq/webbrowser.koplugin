@@ -24,6 +24,7 @@ Experience distraction-free browsing on e-ink devices with a KOReader-native wor
 - **Tavily Search API** (`https://api.tavily.com/search`): Provides LLM-optimized search results with advanced filtering options including search depth control, topic filtering, and country boosting. **Recommended for high-quality, AI-ready search results.**
 - **Exa Search API** (`https://api.exa.ai/search`): Delivers embeddings-based neural search with multiple search types (neural, fast, auto, deep variants, instant) and category filtering (company, research paper, news, people, etc.). Supports up to 100 results per query with flexible search algorithms.
 - **SpecStream Search API** (`https://api.specstream.ai/v1/web-search`): Returns ranked live web results with title, URL, site and snippet. Supports up to 100 results per query, a `fast` speed tier, and site include/exclude filters.
+- **Keenable Search API** (`https://api.keenable.ai/v1/search`): Semantic web search returning ranked results with title, URL, and markdown snippet. Supports `pro` and `realtime` modes, site and domain-exclusion filters, and date filters.
 - **Kiwix (offline)** (`http://localhost:8888` by default): Searches `.zim` archives served by a local [kiwix-serve](https://kiwix-tools.readthedocs.io/en/latest/kiwix-serve.html) instance. No internet involved — see [Offline search with Kiwix](#offline-search-with-kiwix).
 - **Google Custom Search API** (`https://customsearch.googleapis.com/customsearch/v1`): ⚠️ **DEPRECATED** - Google has discontinued the "entire web" search feature. Existing users can continue until January 2027, but new users cannot create search engines that cover the entire web. See [deprecation notice](https://support.google.com/programmable-search/answer/12397162). **Please migrate to Brave API or DuckDuckGo.**
 
@@ -185,6 +186,12 @@ Use the engine selector: Tools → Web Browser → Settings → Select Search En
 - **Speed**: `speed = "fast"` (default) gives the lowest latency and cost; `speed = "default"` searches more engines per query.
 - **Site filters**: Set `include_domains` or `exclude_domains` to a list of sites (e.g. `{ "wikipedia.org" }`) to narrow or clean up results.
 - **Pricing**: See the [SpecStream search API page](https://specstream.ai/search-api) for current rates.
+
+## Keenable API Setup
+- **Obtain an API key**: Create an API key following the [Keenable documentation](https://docs.keenable.ai/api-reference/search).
+- **Configure the plugin**: Add your key to `webbrowser_configuration.lua` under `engines.keenable_api.api_key`, then pick "Keenable API" in the engine selector.
+- **Modes**: Set `mode = "pro"` (default) for deeper retrieval or `mode = "realtime"` for lower latency.
+- **Filters**: Optionally set `site`, `exclude_domains`, `published_after`, or `published_before`.
 
 ## Google Custom Search Setup
 ⚠️ **DEPRECATED - NOT RECOMMENDED FOR NEW USERS**
