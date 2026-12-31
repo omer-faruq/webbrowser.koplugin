@@ -61,6 +61,7 @@ local SearchEngines = {
     exa_api = require("webbrowser_exa_api"),
     specstream_api = require("webbrowser_specstream_api"),
     keenable_api = require("webbrowser_keenable_api"),
+    parallel = require("webbrowser_parallel"),
     kiwix = require("webbrowser_kiwix"),
 }
 
@@ -1355,7 +1356,7 @@ function WebBrowser:extractEngineTypeFromProfileKey(profile_key)
     local first_part = normalized:match("^([^_]+)")
     if first_part then
         for engine_type, _ in pairs(SearchEngines) do
-            if engine_type:find("^" .. first_part) then
+            if engine_type:find(first_part, 1, true) == 1 then
                 return engine_type
             end
         end
@@ -1379,7 +1380,7 @@ function WebBrowser:getSelectedEngineName()
         for key, _ in pairs(engines) do
             if type(key) == "string" then
                 local normalized = key:lower()
-                if SearchEngines[normalized] then
+                if normalized ~= "parallel" and SearchEngines[normalized] then
                     return normalized
                 end
             end
@@ -1402,6 +1403,11 @@ function WebBrowser:getSearchEngineConfig()
     local engines = CONFIG.engines or {}
     local profile_key = self:getSelectedProfileKey()
     local config = engines[profile_key]
+    -- Use the same alias rules as getSearchEngineModule before any fallback.
+    if self:extractEngineTypeFromProfileKey(profile_key) == "parallel"
+            and (type(config) ~= "table" or config.name ~= "parallel") then
+        return {}, profile_key
+    end
 
     if not config or type(config) ~= "table" then
         local engine_name = self:getSelectedEngineName()
@@ -2189,7 +2195,7 @@ function WebBrowser:showEngineSelector()
         local type_a = self:extractEngineTypeFromProfileKey(a.key) or ""
         local type_b = self:extractEngineTypeFromProfileKey(b.key) or ""
         if type_a ~= type_b then
-            local order = {duckduckgo = 1, brave_api = 2, tavily_api = 3, exa_api = 4, specstream_api = 5, keenable_api = 6, google_api = 7, kiwix = 8}
+            local order = {duckduckgo = 1, brave_api = 2, tavily_api = 3, exa_api = 4, specstream_api = 5, keenable_api = 6, google_api = 7, kiwix = 8, parallel = 9}
             return (order[type_a] or 99) < (order[type_b] or 99)
         end
         return a.key < b.key
@@ -2823,6 +2829,27 @@ end
 function WebBrowser:performSearch(query)
     local engine, engine_config, engine_name = self:getSearchEngineModule()
     local engine_display = self:getSearchEngineDisplayName()
+    if engine_name == "parallel" then
+        local profiles = CONFIG.engines or {}
+        if not CONFIG.engine or profiles[self:getSelectedProfileKey()] ~= engine_config or engine_config.name ~= "parallel" then
+            UIManager:show(InfoMessage:new { text = _("Select a configured Parallel search profile first.") })
+            return
+        end
+        -- Both typed queries and one-tap highlights must be confirmed.
+        local ConfirmBox = require("ui/widget/confirmbox")
+        UIManager:show(ConfirmBox:new {
+            text = _("Send this search to Parallel (mcp.parallel.ai)?") .. "\n\n" .. query,
+            ok_text = _("Send"),
+            ok_callback = function()
+                self:runSearch(query, engine, engine_config, engine_name, engine_display)
+            end,
+        })
+        return
+    end
+    self:runSearch(query, engine, engine_config, engine_name, engine_display)
+end
+
+function WebBrowser:runSearch(query, engine, engine_config, engine_name, engine_display)
     local info = InfoMessage:new {
         text = string.format(_("Searching %s…"), engine_display),
         timeout = 0,
