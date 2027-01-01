@@ -187,6 +187,7 @@ return {
             name = "parallel",
             display_name = "Parallel",
             -- Sends each confirmed query to mcp.parallel.ai without an API key.
+            -- Needs a KOReader nightly from 2026-10-28 or later, or a stable release newer than v2026.07.1.
             max_results = 5, -- display 1 to 10 results
         },
         -- Offline search against a local kiwix-serve instance (.zim archives).

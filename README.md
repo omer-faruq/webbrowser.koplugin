@@ -198,7 +198,7 @@ Use the engine selector: Tools → Web Browser → Settings → Select Search En
 
 Copy the `parallel` profile from `webbrowser_configuration.sample.lua` into `engines` in `webbrowser_configuration.lua`, then select **Parallel** in the engine selector. Set `max_results` to display 1–10 sources (default 5).
 
-Review the query and tap **Send** to share it with Parallel. This also applies to highlighted text. Parallel receives the confirmed query and your connection's IP address. The plugin keeps its usual local search history and sends no history or book metadata. Searches require a KOReader build with hostname verification and a trusted CA bundle. If verification fails or Parallel rate-limits the request, the plugin stops without trying another engine.
+Review the query and tap **Send** to share it with Parallel. This also applies to highlighted text. Parallel receives the confirmed query and your connection's IP address. The plugin keeps its usual local search history and sends no history or book metadata. **KOReader version:** v2026.07.1 and older are not supported. You need a nightly build from October 28, 2026 or later, or a stable release newer than v2026.07.1, because searches rely on the TLS hostname verification added there. If verification fails or Parallel rate-limits the request, the plugin stops without trying another engine.
 
 ## Google Custom Search Setup
 ⚠️ **DEPRECATED - NOT RECOMMENDED FOR NEW USERS**
