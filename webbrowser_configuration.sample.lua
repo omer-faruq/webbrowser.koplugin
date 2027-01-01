@@ -1,6 +1,6 @@
 return {
     -- Selected engine profile key (can be engine type like "brave_api" or custom profile like "brave_personal")
-    engine = "brave_api", -- options: "duckduckgo", "brave_api", "tavily_api", "exa_api", "specstream_api", "keenable_api", "kiwix" (offline), "google_api" (deprecated)
+    engine = "brave_api", -- options: "duckduckgo", "brave_api", "tavily_api", "exa_api", "specstream_api", "keenable_api", "parallel", "kiwix" (offline), "google_api" (deprecated)
     -- RECOMMENDED: Use "brave_api" or "tavily_api" for best reliability and sustained use.
     -- Google API is deprecated for new users (existing users can use until January 2027).
     -- 
@@ -182,6 +182,12 @@ return {
             published_after = nil,
             published_before = nil,
             max_results = 10, -- 1 to 50
+        },
+        parallel = {
+            name = "parallel",
+            display_name = "Parallel",
+            -- Sends each confirmed query to mcp.parallel.ai without an API key.
+            max_results = 5, -- display 1 to 10 results
         },
         -- Offline search against a local kiwix-serve instance (.zim archives).
         -- Nothing is fetched from the internet, so this keeps working with

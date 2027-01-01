@@ -12,7 +12,7 @@ Experience distraction-free browsing on e-ink devices with a KOReader-native wor
   - **Graceful fallback**: If RSS Reader is not installed, these buttons are hidden and the Web Browser functions normally.
 - **Flexible rendering modes**: Switch between Markdown, CRE, and MuPDF to match your preferred balance of readability and page fidelity.
 - **Direct URL navigation**: Use the Go button in the search dialog to open any URL without performing a search first.
-- **Search highlighted text** (optional): Set `search_highlighted_text = true` in `webbrowser_configuration.lua` to add a **Web Search** button next to Search and Wikipedia in the text selection popup. Tapping it searches the selected word or passage right away; holding it opens the search dialog prefilled with the selection so you can refine the query. Disabled by default.
+- **Search highlighted text** (optional): Set `search_highlighted_text = true` in `webbrowser_configuration.lua` to add a **Web Search** button next to Search and Wikipedia in the text selection popup. Tap it to search the selection (Parallel asks for confirmation first). Hold it to open the search dialog prefilled with the selection so you can refine the query. Disabled by default.
 - **Expanded format support**: Follow links to EPUB, PDF, DJVU, CBZ, and other KOReader-supported documents directly from the results screen and continue reading in the appropriate viewer.
 - **Bookmark manager**: Store, organize, reopen, and delete frequently referenced pages inside KOReader.
 - **Offline-ready saves**: Export rendered Markdown to local storage for later reading without connectivity, or tap **Save** in the link popup to archive the currently highlighted page without opening it first.
@@ -25,6 +25,7 @@ Experience distraction-free browsing on e-ink devices with a KOReader-native wor
 - **Exa Search API** (`https://api.exa.ai/search`): Delivers embeddings-based neural search with multiple search types (neural, fast, auto, deep variants, instant) and category filtering (company, research paper, news, people, etc.). Supports up to 100 results per query with flexible search algorithms.
 - **SpecStream Search API** (`https://api.specstream.ai/v1/web-search`): Returns ranked live web results with title, URL, site and snippet. Supports up to 100 results per query, a `fast` speed tier, and site include/exclude filters.
 - **Keenable Search API** (`https://api.keenable.ai/v1/search`): Semantic web search returning ranked results with title, URL, and markdown snippet. Supports `pro` and `realtime` modes, site and domain-exclusion filters, and date filters.
+- **Parallel** (`https://mcp.parallel.ai/mcp?tools=web_search`) returns web sources and excerpts without an API key.
 - **Kiwix (offline)** (`http://localhost:8888` by default): Searches `.zim` archives served by a local [kiwix-serve](https://kiwix-tools.readthedocs.io/en/latest/kiwix-serve.html) instance. No internet involved — see [Offline search with Kiwix](#offline-search-with-kiwix).
 - **Google Custom Search API** (`https://customsearch.googleapis.com/customsearch/v1`): ⚠️ **DEPRECATED** - Google has discontinued the "entire web" search feature. Existing users can continue until January 2027, but new users cannot create search engines that cover the entire web. See [deprecation notice](https://support.google.com/programmable-search/answer/12397162). **Please migrate to Brave API or DuckDuckGo.**
 
@@ -192,6 +193,12 @@ Use the engine selector: Tools → Web Browser → Settings → Select Search En
 - **Configure the plugin**: Add your key to `webbrowser_configuration.lua` under `engines.keenable_api.api_key`, then pick "Keenable API" in the engine selector.
 - **Modes**: Set `mode = "pro"` (default) for deeper retrieval or `mode = "realtime"` for lower latency.
 - **Filters**: Optionally set `site`, `exclude_domains`, `published_after`, or `published_before`.
+
+## Parallel search setup
+
+Copy the `parallel` profile from `webbrowser_configuration.sample.lua` into `engines` in `webbrowser_configuration.lua`, then select **Parallel** in the engine selector. Set `max_results` to display 1–10 sources (default 5).
+
+Review the query and tap **Send** to share it with Parallel. This also applies to highlighted text. Parallel receives the confirmed query and your connection's IP address. The plugin keeps its usual local search history and sends no history or book metadata. Searches require a KOReader build with hostname verification and a trusted CA bundle. If verification fails or Parallel rate-limits the request, the plugin stops without trying another engine.
 
 ## Google Custom Search Setup
 ⚠️ **DEPRECATED - NOT RECOMMENDED FOR NEW USERS**
